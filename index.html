@@ -525,12 +525,12 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   </section>
 
   <section class="slide" id="slide-16-v2" data-ver="v2" aria-labelledby="title-16-v2" data-title="成功标准" data-subtitle="三道关卡与标签效率">
-    <div class="heading"><div class="eyebrow">16 / Success &amp; failure criteria <span class="tag warm">V2 修订</span></div><h2 id="title-16-v2">三道关卡，每一道都可能让项目停下。</h2><p class="lead">V2 的成功标准是标签效率：人工标签数相同，留出集上更准。操纵检验已在一个模型、21 道题上通过；信号有效性在得分点层面通过、逐份答卷未通过；标签效率待测。</p></div>
+    <div class="heading"><div class="eyebrow">16 / Success &amp; failure criteria <span class="tag warm">V2 修订</span></div><h2 id="title-16-v2">三道关卡，每一道都可能让项目停下。</h2><p class="lead">V2 的成功标准是标签效率：人工标签数相同，留出集上更准。操纵检验已在一个模型、21 道题上通过；信号有效性在得分点层面通过、换协议后未复现，逐份答卷未通过；标签效率待测。</p></div>
     <div class="results-layout">
       <div>
         <table class="results-table"><thead><tr><th>评估维度</th><th>指标 / 检查</th><th>结果</th></tr></thead><tbody>
           <tr><td><strong>操纵检验</strong></td><td>gap 随 rubric 清晰度的变化<br><span class="small muted">相对同协议重复评分差距</span></td><td><span class="tag">通过</span><br><span class="small muted">gemma3:12b · 第 20、23 页</span></td></tr>
-          <tr><td><strong>信号有效性</strong></td><td>各信号对人工误差的增量解释力<br><span class="small muted">因变量为中性协议 N 的误差</span></td><td><span class="tag warm">部分通过</span><br><span class="small muted">得分点层面通过 · 逐份未通过 · 第 24、26 页</span></td></tr>
+          <tr><td><strong>信号有效性</strong></td><td>各信号对人工误差的增量解释力<br><span class="small muted">因变量为中性协议 N 的误差</span></td><td><span class="tag warm">部分通过</span><br><span class="small muted">得分点层面通过、换协议未复现 · 逐份未通过 · 第 24、26、27 页</span></td></tr>
           <tr><td><strong>标签效率</strong></td><td>n = 20 / 50 / 100 时的留出集 QWK<br><span class="small muted">对比相同 n 的 Reflect-and-Revise</span></td><td class="pending">待测</td></tr>
           <tr><td><strong>退化检查</strong></td><td>分数分布、排序、逐项证据<br><span class="small muted">检测常数评分与rubric语义偏移</span></td><td class="pending">待测</td></tr>
         </tbody></table>
@@ -561,7 +561,7 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   <section class="slide" id="slide-17-v2" data-ver="v2" aria-labelledby="title-17-v2" data-title="讨论与下一步" data-subtitle="V1 还是 V2，以及负结果是否可接受">
     <div class="eyebrow">17 / Discussion <span class="tag warm">V2 修订</span></div>
     <div class="closing">
-      <div><h2 id="title-17-v2">哪种评分分歧，<br>能指出 rubric<br><span class="accent">哪一条没写清</span>？</h2><p class="big-q">From disagreement to the unclear clause.</p><p class="lead" style="margin-top:21px">潜在贡献从“一个新奖励”变为“一次信号对比”：<br>无论加减分分歧是否有效，结果都有信息量。</p><div class="closing-box"><strong>建议下一步：</strong>操纵检验在 21 道题上通过（第 23 页）；答卷层面的 gap 找不出打错的答卷（第 24 页）；RiceChem 上分歧能指出难判的得分点，但定位不到单份答卷（第 26 页）。下一步只在得分点层面用分歧挑出要改写的条款，测标签效率。RL 不在本阶段范围内。</div></div>
+      <div><h2 id="title-17-v2">哪种评分分歧，<br>能指出 rubric<br><span class="accent">哪一条没写清</span>？</h2><p class="big-q">From disagreement to the unclear clause.</p><p class="lead" style="margin-top:21px">潜在贡献从“一个新奖励”变为“一次信号对比”：<br>无论加减分分歧是否有效，结果都有信息量。</p><div class="closing-box"><strong>建议下一步：</strong>操纵检验在 21 道题上通过（第 23 页）；答卷层面的 gap 找不出打错的答卷（第 24 页）；RiceChem 上分歧能指出难判的得分点，但定位不到单份答卷（第 26 页）；换一种逐条协议后，得分点层面的相关没有复现（第 27 页）。下一步先决定是否还用分歧挑选要改写的条款。RL 不在本阶段范围内。</div></div>
       <div>
         <div class="discussion"><h3><strong>01</strong>选 V1 还是 V2？</h3><p>V1 保留 RL 与模型 A 的叙事，风险集中在最后；V2 放弃 RL，换来每一步都有停止条件。</p></div>
         <div class="discussion"><h3><strong>02</strong>锚点用人工标签还是模型 A？</h3><p>V2 用 n 个人工标签；A 可保留为一条蒸馏对照臂。需要确认数据集已有标签是否够用。</p></div>
@@ -789,8 +789,33 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
         <div class="bridge"><h3>D 不比其他不一致指标更好。</h3><p>L+、L− 各自的重复波动在两项检验上和 D 一样好；D 只是比 N 自己的重复波动强。P2 差 0.002 没到 0.60，按规则判未通过。</p></div>
       </div>
     </div>
-    <div class="data-callout"><strong>得分点层面</strong><p>预设结论：支持用分歧诊断 rubric，不支持逐份答卷定位。<br>下一步只在得分点层面用分歧，挑出要改写的条款。</p></div>
+    <div class="data-callout"><strong>得分点层面</strong><p>预设结论：支持用分歧诊断 rubric，不支持逐份答卷定位。<br>换一种逐条协议重做后，P1 没有复现（第 27 页）。</p></div>
     <div class="section-foot"><p>限制：只有 gemma3:12b 和一套助教标签；同题得分点共用答卷，P2 区间可能偏窄；Q3 有 82 次调用重跑 6 轮仍失败，少了 77 个标签；只看 Q3 时 ρ 仅 +0.286。</p><span>GATE 02 · ITEM LEVEL</span></div>
+  </section>
+
+  <section class="slide dense" id="slide-27-v2" data-ver="v2" aria-labelledby="title-27-v2" data-title="E3b 换协议重做" data-subtitle="P1 未复现 · P2 仍未通过">
+    <div class="heading"><div class="eyebrow">27 / Item-level rerun · E3b · RiceChem <span class="tag warm">仅 V2</span></div><h2 id="title-27-v2">换一种逐条协议，得分点层面的相关消失了。</h2><p class="lead">E3 的 Q3 有大量格式失败：模型把得分点按顺序对到答卷的句子。E3b 把答卷按句编号，让每个得分点扫描全文、列出依据的全部句子，输出格式保证每项判一次。数据、标签和分析脚本与 E3 相同。协议是看了 E3 结果后才改的，方案在开跑前冻结。</p></div>
+    <div class="results-layout">
+      <div>
+        <div class="label">Same pre-registered analysis · E3 → E3b</div>
+        <table class="results-table pilot-table"><thead><tr><th>检验</th><th>E3</th><th>E3b</th></tr></thead><tbody>
+          <tr class="flag"><td>P1 · ρ(分歧率, N 判错率)</td><td>+0.794 · p 0.0001 · 通过</td><td>+0.051 · p 0.39 · 未通过</td></tr>
+          <tr><td>对照 R_N 的 ρ</td><td>+0.776</td><td>+0.088</td></tr>
+          <tr><td>P2 · AUROC(D)</td><td>0.598</td><td>0.603</td></tr>
+          <tr><td>P2 · D 减 R_N</td><td>+0.081 [+0.021, +0.144] · 未通过</td><td>+0.017 [−0.003, +0.042] · 未通过</td></tr>
+          <tr><td>第一遍失败 · 重跑后缺失</td><td>508 · 82</td><td>6 · 0</td></tr>
+        </tbody></table>
+      </div>
+      <div class="pilot-side">
+        <div class="label">E3b secondary · 预先写定</div>
+        <div class="metric-line"><span>只用第一遍成功的调用</span><b>结果相同</b></div>
+        <div class="metric-line"><span>控制助教判对率的偏相关</span><b>−0.307</b></div>
+        <div class="metric-line"><span>一句被多个得分点共用</span><b>71–99.6% 的调用</b></div>
+        <div class="bridge"><h3>E3 的 P1 可能部分来自按位置对应。</h3><p>事后推测，未检验：E3 里 R_N 与判错率的相关也有 +0.78，和 D 几乎一样；协议修好后两者都降到 0.1 以下。</p></div>
+      </div>
+    </div>
+    <div class="data-callout"><strong>+0.79 → +0.05</strong><p>预设措辞：修掉实施问题后，P1 也不通过；新协议下得分点层面的证据不足（检验力有限，不等于证明无关）。<br>E3 的预注册结论照旧报告，两者并列。</p></div>
+    <div class="section-foot"><p>限制：协议是看了 E3 结果后改的；只有 gemma3:12b 和一套助教标签；只有 27 个得分点，检验力有限；单题结果只作描述。</p><span>GATE 02 · ITEM LEVEL · E3B</span></div>
   </section>
 </main>
 <aside class="speaker-notes" id="speakerNotes" aria-label="当前页讲稿备注"><b>SPEAKER NOTES</b><p id="notesText"></p></aside>
@@ -835,15 +860,15 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
     '可从这里打开原论文、代码和数据。声明资料整理日期，示例与实测的区别，以及不同论文版本和复现可用性的边界。'
   ];
   var notesV2={
-  "slide-1-v2": "V2 的开场：问题从“加减分 gap 能否当奖励”改为“哪种无标签的评分分歧指向 rubric 缺陷”。加减分仍是主角，但它需要和其他扰动比较。除第 20–26 页的实测结果外，其余内容仍是提案。",
+  "slide-1-v2": "V2 的开场：问题从“加减分 gap 能否当奖励”改为“哪种无标签的评分分歧指向 rubric 缺陷”。加减分仍是主角，但它需要和其他扰动比较。除第 20–27 页的实测结果外，其余内容仍是提案。",
   "slide-3-v2": "三处变化：锚点从模型 A 换成 n 个人工标签；L± 改为逐条判定、只在默认规则上不同；分歧用于定位要改写的条款，而不是作为标量奖励。测试分数由第三种中性协议给出。不训练任何模型参数。",
   "slide-10-v2": "表格前四行与 V1 相同，只改了最后一行和下方两栏。重点讲为什么不再用 A：A 的成本与 L 相近，无标签的优势只有相对人工标签才成立。再讲与 Han & Kim 的关系：把他们的信号作为一条对照臂。",
   "slide-11-v2": "三个问题按顺序做，前一个不通过就停。Q₁ 是操纵检验，一天内可完成。Q₂ 是信号对比，下一页展开。Q₃ 是标签效率曲线，对比相同 n 的 Reflect-and-Revise。调用量比 V1 多，3–4 倍是粗略估计。",
   "slide-12-v2": "先讲底部的恒等式：如果因变量取 L± 自身的误差，gap 一定显著，这是 V1 回归的问题。所以因变量换成中性协议 N 的误差，并加答案固定效应。然后讲三种结果各自意味着什么，三种都可以报告。",
   "slide-13-v2": "V1 的清单是先补齐信息再跑；V2 认为第一个实验足够便宜，应该先跑。现在操纵检验已在本地 gemma3:12b 上跑完，结果见第 20 页；每条前的标签是截至 2026-11-17 的进度。最该先补的两项：补全版规则还没有人工审阅，结果只来自一个模型。11,940 次调用按页面上的参数算出，不含重试。",
   "slide-14-v2": "RiceChem 有逐条人工标签，可以直接验证“分歧高的条款是否就是判定出错的条款”，但数据需要向作者申请，而且只有 4 道题。所以 pilot 先用公开的 Mohler：选了 7 道题共 199 份答卷，分项 rubric 是自己写的。Mohler 的数字已对照下载的数据核对。",
-  "slide-16-v2": "V2 的成功标准是标签效率。Gate 01 已在一个模型、21 道题上通过（第 20、23 页）。Gate 02 部分通过：答卷层面的 gap 不比单纯的重复波动更能找出打错的答卷（第 24 页）；RiceChem 上分歧高的得分点更容易判错，但逐份定位没过预设门槛（第 26 页）。所以后面只在得分点层面用分歧。请听众确认这个结果怎么报告。",
-  "slide-17-v2": "需要对齐三个决定：选 V1 还是 V2；锚点用人工标签还是模型 A；负结果是否算完成。现在的证据支持一个收窄的版本：用分歧挑出要改写的得分点，再测标签效率。可以按 V 键回到 V1 的同一页对照。",
+  "slide-16-v2": "V2 的成功标准是标签效率。Gate 01 已在一个模型、21 道题上通过（第 20、23 页）。Gate 02 部分通过：答卷层面的 gap 不比单纯的重复波动更能找出打错的答卷（第 24 页）；RiceChem 上分歧高的得分点更容易判错，但逐份定位没过预设门槛（第 26 页）；换一种逐条协议重做后，得分点层面的相关也没有复现（第 27 页）。所以分歧能不能用来挑条款，现在还没有站得住的证据。请听众确认这个结果怎么报告。",
+  "slide-17-v2": "需要对齐三个决定：选 V1 还是 V2；锚点用人工标签还是模型 A；负结果是否算完成。原先的证据支持一个收窄的版本：用分歧挑出要改写的得分点，再测标签效率；但第 27 页换协议后这一点没有复现，所以要先决定是否继续这条路。可以按 V 键回到 V1 的同一页对照。",
   "slide-19-v2": "这页只在 V2 中出现，用于逐项对照。每行的第四列是修改原因。说明 V2 是评审后的修订建议，尚未经过讨论确认；V2 的代价是失去 RL 叙事和更多的调用量。",
   "slide-20-v2": "这是 V2 第一道关卡的结果。先讲设置：本地 gemma3:12b，7 道题、199 份答卷，每个条件重复 5 次。再讲三条预设标准都成立。强调两点：结果只来自一个模型；整体协议的 gap 接近噪声。试跑的 240 次调用没有用于调整提示词或参数。",
   "slide-21-v2": "这页是事后检查，要和上一页的预设分析分开讲。第一，剔除 E06.Q06 后单调性和区间都不成立，这道题的模糊版几乎没有内容。第二，gap 不是来自“未规定”，而是两种协议对同一条目给出相反判定，而且扣分协议更严。第三，条目层面的分歧率在剔除 E06.Q06 后仍然单调下降。结论：对这 7 道题成立，推广到新题目还需要更多题。",
@@ -851,7 +876,8 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   "slide-23-v2": "这页回应第 21 页“效应依赖一道题”的问题。同一模型、同一流程加了 14 道题，三条预设标准仍然成立；只看新题、去掉 E06.Q06、逐题剔除、按题重抽样，这些额外检查在开跑前写定，也都成立。要提醒两点：新题的 rubric 是助手起草的，效应比原 7 题大得多，不算完全独立的重复；协议之间更一致，但和人工的误差没有一致地变小。",
   "slide-24-v2": "这页是预注册的信号检验，方案和脚本在看 N 数据前冻结。设定是：用 N 打分，每题 5 份人工锚点校准偏差，看各信号能否在同一道题里先挑出打错的答卷。主检验在原版 rubric、新 14 题上，gap 的 AUROC 是 0.44，不比 N 自己的重复波动 0.46 好，判定 NO-GO。所有信号都接近 0.5，连人工评分者的分歧也是。唯一的线索在题目层面：gap 大的题，模型和人工更不一致，这支持转到条目层面检验。",
   "slide-25-v2": "这页回答“gap 是不是模型判得太快造成的”。换成 qwen3:8b，同一份题和答卷，只改思考开关，方案开跑前冻结。原版 rubric 下打开思考后 |gap| 只剩一半，区间上限 0.67，按预设措辞是“思考减少了分歧”，没有到“基本消除”。要讲两点：一是 rubric 越清楚分歧越小，这一点开不开思考都在，开减关的差值区间包含 0；二是分歧变小了，但模型和人工的差距没变。结论是 gap 有一部分来自快速判定，用它定位 rubric 时最好让模型思考。",
-  "slide-26-v2": "这是条目层面的预注册检验，用 RiceChem 的逐项助教标签，方案和脚本在开跑前冻结。P1 问：分歧高的得分点，N 是不是更容易判错？ρ 是 0.79，通过；控制判对率后偏相关仍是 0.58。P2 问：在同一个得分点里，分歧能不能挑出判错的那一份答卷？D 比 N 自己的重复波动好，但 AUROC 0.598，差 0.002 没到预设的 0.60，判未通过，不因为差得少而改判。要提醒：L+、L− 各自的重复波动和 D 一样好，所以加减分设计本身没有显出优势。预设结论是只在得分点层面用分歧。"
+  "slide-26-v2": "这是条目层面的预注册检验，用 RiceChem 的逐项助教标签，方案和脚本在开跑前冻结。P1 问：分歧高的得分点，N 是不是更容易判错？ρ 是 0.79，通过；控制判对率后偏相关仍是 0.58。P2 问：在同一个得分点里，分歧能不能挑出判错的那一份答卷？D 比 N 自己的重复波动好，但 AUROC 0.598，差 0.002 没到预设的 0.60，判未通过，不因为差得少而改判。要提醒：L+、L− 各自的重复波动和 D 一样好，所以加减分设计本身没有显出优势。预设结论是只在得分点层面用分歧。下一页换协议重做，P1 没有复现。",
+  "slide-27-v2": "这页是 E3b，要和上一页一起讲。E3 的 Q3 失败调用显示模型把得分点按顺序对到答卷句子，成功的调用里也有这种情况。E3b 改了协议：答卷按句编号，每个得分点扫描全文、列出依据的全部句子，输出格式保证每项判一次；数据、标签、分析脚本和 E3 逐字节相同。格式问题修好了：第一遍只有 6 次失败，没有缺失；模型确实让一句话对应多个得分点。但 P1 从 0.79 降到 0.05，不通过；P2 仍不通过。按预设措辞，两者并列报告，E3 仍是主结果。要提醒：协议是看了 E3 结果后才改的；“E3 的 P1 部分来自按位置对应”只是事后推测，依据是 E3 里 R_N 和 D 一样高，修好后两者一起消失。"
 };
   allSlides.filter(function(s){return s.dataset.ver!=='v2'}).forEach(function(s,i){s._note=notes[i]});
   allSlides.forEach(function(s){if(s.dataset.ver==='v2')s._note=notesV2[s.id]||''});
@@ -1680,7 +1706,7 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   "代价：失去“RL 训练 rubric 生成器”的叙事，调用量粗略估计为 V1 的 3–4 倍。": "The cost: no “RL-trained rubric generator” story, and roughly 3–4× V1’s grading calls.",
   "除第 20–22 页的实测结果外，V2 的内容均为设计建议。": "Apart from the measured results on slides 20–22, V2 is a design recommendation.",
   "切换方案版本（V 键）": "Switch proposal version (V key)",
-  "V2 的开场：问题从“加减分 gap 能否当奖励”改为“哪种无标签的评分分歧指向 rubric 缺陷”。加减分仍是主角，但它需要和其他扰动比较。除第 20–26 页的实测结果外，其余内容仍是提案。": "Opening for V2: the question shifts from “can the add/deduct gap serve as a reward” to “which label-free grading disagreement points to a rubric flaw”. The add/deduct split is still the lead, but it must be compared with other perturbations. Apart from the measured results on slides 20–26, everything remains a proposal.",
+  "V2 的开场：问题从“加减分 gap 能否当奖励”改为“哪种无标签的评分分歧指向 rubric 缺陷”。加减分仍是主角，但它需要和其他扰动比较。除第 20–27 页的实测结果外，其余内容仍是提案。": "Opening for V2: the question shifts from “can the add/deduct gap serve as a reward” to “which label-free grading disagreement points to a rubric flaw”. The add/deduct split is still the lead, but it must be compared with other perturbations. Apart from the measured results on slides 20–27, everything remains a proposal.",
   "分歧的稳定性": "Stability of the disagreement",
   "答卷层面稳定 · 条目时有时无 · 方向因题而异": "Stable per answer · intermittent per item · direction varies by question",
   "每份答卷的分歧能复现，单个条目的分歧只有一部分能。": "Per-answer disagreement replicates; per-item, only partly.",
@@ -1711,7 +1737,7 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   "三个问题按顺序做，前一个不通过就停。Q₁ 是操纵检验，一天内可完成。Q₂ 是信号对比，下一页展开。Q₃ 是标签效率曲线，对比相同 n 的 Reflect-and-Revise。调用量比 V1 多，3–4 倍是粗略估计。": "The three questions run in order; stop if one fails. Q₁ is the manipulation check, doable in a day. Q₂ is the signal comparison, detailed on the next slide. Q₃ is the label-efficiency curve against Reflect-and-Revise at the same n. Calls exceed V1; 3–4× is a rough estimate.",
   "先讲底部的恒等式：如果因变量取 L± 自身的误差，gap 一定显著，这是 V1 回归的问题。所以因变量换成中性协议 N 的误差，并加答案固定效应。然后讲三种结果各自意味着什么，三种都可以报告。": "Start with the identity at the bottom: if the outcome is the error of L± themselves, the gap is significant by construction, which is the problem with V1’s regression. So the outcome becomes the error of neutral protocol N, with answer fixed effects. Then explain what each of the three outcomes means; all three are reportable.",
   "V2 的成功标准是标签效率。Gate 01 已在一个模型上通过（第 20 页）。强调每一道关卡都可能让项目停下，并且较可能停在 Gate 02 或更早，这是本提案的判断而非数据。请听众事先确认负结果是否可接受。": "V2 succeeds on label efficiency. Gate 01 has passed on one model (slide 20). Stress that any gate can stop the project and that stopping at Gate 02 or earlier is the likelier outcome; this is our judgment, not data. Ask the audience to confirm in advance whether a negative result is acceptable.",
-  "需要对齐三个决定：选 V1 还是 V2；锚点用人工标签还是模型 A；负结果是否算完成。现在的证据支持一个收窄的版本：用分歧挑出要改写的得分点，再测标签效率。可以按 V 键回到 V1 的同一页对照。": "Three decisions to align on: V1 or V2; human labels or model A as the anchor; whether a negative result counts as done. The evidence now supports a narrower version: use disagreement to pick the rubric items to rewrite, then measure label efficiency. Press V to compare with the same page in V1.",
+  "需要对齐三个决定：选 V1 还是 V2；锚点用人工标签还是模型 A；负结果是否算完成。原先的证据支持一个收窄的版本：用分歧挑出要改写的得分点，再测标签效率；但第 27 页换协议后这一点没有复现，所以要先决定是否继续这条路。可以按 V 键回到 V1 的同一页对照。": "Three decisions to align on: V1 or V2; human labels or model A as the anchor; whether a negative result counts as done. The earlier evidence supported a narrower version: use disagreement to pick the rubric items to rewrite, then measure label efficiency; but with a different protocol on slide 27 this did not replicate, so first decide whether to keep going this way. Press V to compare with the same page in V1.",
   "这页只在 V2 中出现，用于逐项对照。每行的第四列是修改原因。说明 V2 是评审后的修订建议，尚未经过讨论确认；V2 的代价是失去 RL 叙事和更多的调用量。": "This slide appears only in V2, for item-by-item comparison. The fourth column gives the reason for each change. Make clear that V2 is a revision proposed after review and not yet agreed; its cost is the loss of the RL story and more grading calls.",
   "已切换到 V2 · 修订方案": "Switched to V2 · Revised proposal",
   "已切换到 V1 · 原方案": "Switched to V1 · Original proposal",
@@ -1847,14 +1873,14 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   "V2 不再声称“答卷层面的 gap 能标出打错的答卷”。": "V2 no longer claims that the answer-level gap can flag wrongly graded answers.",
   "下一步转到条目层面：分歧的条目是否就是判错的条目，需要 RiceChem 的逐项标签。": "Next, move to the item level: are the disputed items the misjudged ones? That needs RiceChem's item labels.",
   "限制：只有 gemma3:12b；人工均分本身有噪声；只有 14 道题，区间较宽。未做 rubric 同义改写对照。": "Limits: gemma3:12b only; the human average is itself noisy; only 14 questions, so intervals are wide. No rubric-paraphrase control yet.",
-  "V2 的成功标准是标签效率：人工标签数相同，留出集上更准。操纵检验已在一个模型、21 道题上通过；信号有效性在得分点层面通过、逐份答卷未通过；标签效率待测。": "V2 succeeds on label efficiency: the same number of human labels, better held-out accuracy. The manipulation check has passed on one model and 21 questions; signal validity passes per rubric item but fails per answer; label efficiency is unmeasured.",
+  "V2 的成功标准是标签效率：人工标签数相同，留出集上更准。操纵检验已在一个模型、21 道题上通过；信号有效性在得分点层面通过、换协议后未复现，逐份答卷未通过；标签效率待测。": "V2 succeeds on label efficiency: the same number of human labels, better held-out accuracy. The manipulation check has passed on one model and 21 questions; signal validity passed per rubric item but did not replicate under a new protocol, and fails per answer; label efficiency is unmeasured.",
   "gemma3:12b · 第 20、23 页": "gemma3:12b · slides 20, 23",
   "答卷层面未通过": "Failed at answer level",
   "第 24 页 · 条目层面待测": "Slide 24 · item level pending",
   "部分通过": "Partly passed",
-  "得分点层面通过 · 逐份未通过 · 第 24、26 页": "Passes per item · fails per answer · slides 24, 26",
-  "操纵检验在 21 道题上通过（第 23 页）；答卷层面的 gap 找不出打错的答卷（第 24 页）；RiceChem 上分歧能指出难判的得分点，但定位不到单份答卷（第 26 页）。下一步只在得分点层面用分歧挑出要改写的条款，测标签效率。RL 不在本阶段范围内。": "The manipulation check passed on 21 questions (slide 23); the answer-level gap does not find wrongly graded answers (slide 24); on RiceChem, disagreement points to hard-to-judge rubric items but not to single answers (slide 26). Next, use disagreement only per item to pick clauses to rewrite, and measure label efficiency. RL is out of scope for this phase.",
-  "V2 的成功标准是标签效率。Gate 01 已在一个模型、21 道题上通过（第 20、23 页）。Gate 02 部分通过：答卷层面的 gap 不比单纯的重复波动更能找出打错的答卷（第 24 页）；RiceChem 上分歧高的得分点更容易判错，但逐份定位没过预设门槛（第 26 页）。所以后面只在得分点层面用分歧。请听众确认这个结果怎么报告。": "V2 succeeds on label efficiency. Gate 01 has passed on one model and 21 questions (slides 20, 23). Gate 02 partly passed: the answer-level gap finds wrongly graded answers no better than plain repeat spread (slide 24); on RiceChem, rubric items with more disagreement are misjudged more often, but per-answer localization missed its pre-set bar (slide 26). So from here disagreement is used only per item. Ask the audience how this result should be reported.",
+  "得分点层面通过、换协议未复现 · 逐份未通过 · 第 24、26、27 页": "Passed per item, not replicated · fails per answer · slides 24, 26, 27",
+  "操纵检验在 21 道题上通过（第 23 页）；答卷层面的 gap 找不出打错的答卷（第 24 页）；RiceChem 上分歧能指出难判的得分点，但定位不到单份答卷（第 26 页）；换一种逐条协议后，得分点层面的相关没有复现（第 27 页）。下一步先决定是否还用分歧挑选要改写的条款。RL 不在本阶段范围内。": "The manipulation check passed on 21 questions (slide 23); the answer-level gap does not find wrongly graded answers (slide 24); on RiceChem, disagreement points to hard-to-judge rubric items but not to single answers (slide 26); with a different itemized protocol, the item-level correlation did not replicate (slide 27). Next, decide whether to keep using disagreement to pick clauses to rewrite. RL is out of scope for this phase.",
+  "V2 的成功标准是标签效率。Gate 01 已在一个模型、21 道题上通过（第 20、23 页）。Gate 02 部分通过：答卷层面的 gap 不比单纯的重复波动更能找出打错的答卷（第 24 页）；RiceChem 上分歧高的得分点更容易判错，但逐份定位没过预设门槛（第 26 页）；换一种逐条协议重做后，得分点层面的相关也没有复现（第 27 页）。所以分歧能不能用来挑条款，现在还没有站得住的证据。请听众确认这个结果怎么报告。": "V2 succeeds on label efficiency. Gate 01 has passed on one model and 21 questions (slides 20, 23). Gate 02 partly passed: the answer-level gap finds wrongly graded answers no better than plain repeat spread (slide 24); on RiceChem, rubric items with more disagreement are misjudged more often, but per-answer localization missed its pre-set bar (slide 26); rerun with a different itemized protocol, the item-level correlation did not replicate (slide 27). So there is not yet solid evidence that disagreement can pick the clauses. Ask the audience how this result should be reported.",
   "这页回应第 21 页“效应依赖一道题”的问题。同一模型、同一流程加了 14 道题，三条预设标准仍然成立；只看新题、去掉 E06.Q06、逐题剔除、按题重抽样，这些额外检查在开跑前写定，也都成立。要提醒两点：新题的 rubric 是助手起草的，效应比原 7 题大得多，不算完全独立的重复；协议之间更一致，但和人工的误差没有一致地变小。": "This answers slide 21's concern that the effect rests on one question. With 14 more questions, same model and pipeline, all three pre-set criteria still hold; the extra checks written down before the run (new questions only, without E06.Q06, leave one out, question-level bootstrap) all hold too. Two caveats: the new rubrics were drafted by the assistant and the effect is much larger than on the original 7, so this is not a fully independent replication; and more agreement between protocols did not consistently mean less error against humans.",
   "这页是预注册的信号检验，方案和脚本在看 N 数据前冻结。设定是：用 N 打分，每题 5 份人工锚点校准偏差，看各信号能否在同一道题里先挑出打错的答卷。主检验在原版 rubric、新 14 题上，gap 的 AUROC 是 0.44，不比 N 自己的重复波动 0.46 好，判定 NO-GO。所有信号都接近 0.5，连人工评分者的分歧也是。唯一的线索在题目层面：gap 大的题，模型和人工更不一致，这支持转到条目层面检验。": "This is the pre-registered signal test; plan and script were frozen before the N data was opened. Setup: grade with N, calibrate bias with 5 human anchors per question, and ask whether each signal picks out the wrongly graded answers within a question. On the primary test (original rubric, new 14 questions) the gap's AUROC is 0.44, no better than N's own repeat spread at 0.46, so the verdict is NO-GO. Every signal is near 0.5, human disagreement included. The only lead is at the question level: questions with a larger gap show worse model–human agreement, which supports moving to an item-level test.",
   "思考开与关": "Thinking on vs off",
@@ -1904,10 +1930,36 @@ body[data-version=v1] .slide[data-ver=v2],body[data-version=v2] .slide[data-ver=
   "L+、L− 各自的重复波动在两项检验上和 D 一样好；D 只是比 N 自己的重复波动强。P2 差 0.002 没到 0.60，按规则判未通过。": "The L+ and L− repeat spreads do as well as D on both tests; D only beats N's own repeat spread. P2 misses 0.60 by 0.002, so by the rule it fails.",
   "得分点层面": "Per rubric item",
   "预设结论：支持用分歧诊断 rubric，不支持逐份答卷定位。": "Pre-set conclusion: supports diagnosing the rubric from disagreement, not locating single answers.",
-  "下一步只在得分点层面用分歧，挑出要改写的条款。": "Next, use disagreement only per item, to pick the clauses to rewrite.",
+  "换一种逐条协议重做后，P1 没有复现（第 27 页）。": "Rerun with a different itemized protocol, P1 does not replicate (slide 27).",
   "限制：只有 gemma3:12b 和一套助教标签；同题得分点共用答卷，P2 区间可能偏窄；Q3 有 82 次调用重跑 6 轮仍失败，少了 77 个标签；只看 Q3 时 ρ 仅 +0.286。": "Limits: gemma3:12b and one TA label set only; items share answers, so P2 intervals may be too narrow; 82 Q3 calls still failed after 6 retries, dropping 77 labels; Q3 alone gives ρ of only +0.286.",
   "这页回答“gap 是不是模型判得太快造成的”。换成 qwen3:8b，同一份题和答卷，只改思考开关，方案开跑前冻结。原版 rubric 下打开思考后 |gap| 只剩一半，区间上限 0.67，按预设措辞是“思考减少了分歧”，没有到“基本消除”。要讲两点：一是 rubric 越清楚分歧越小，这一点开不开思考都在，开减关的差值区间包含 0；二是分歧变小了，但模型和人工的差距没变。结论是 gap 有一部分来自快速判定，用它定位 rubric 时最好让模型思考。": "This asks whether the gap comes from the model judging too fast. With qwen3:8b on the same questions and answers, only the thinking switch changes; the plan was frozen before the run. Under the original rubric, thinking halves |gap|; the upper bound is 0.67, so the pre-set wording is “thinking reduces disagreement”, not “largely removes it”. Two points: clearer rubrics still mean less disagreement with or without thinking (the on-minus-off interval includes 0); and less disagreement did not shrink the gap to humans. Part of the gap comes from fast judgment, so the model should think when the gap is used to locate rubric problems.",
-  "这是条目层面的预注册检验，用 RiceChem 的逐项助教标签，方案和脚本在开跑前冻结。P1 问：分歧高的得分点，N 是不是更容易判错？ρ 是 0.79，通过；控制判对率后偏相关仍是 0.58。P2 问：在同一个得分点里，分歧能不能挑出判错的那一份答卷？D 比 N 自己的重复波动好，但 AUROC 0.598，差 0.002 没到预设的 0.60，判未通过，不因为差得少而改判。要提醒：L+、L− 各自的重复波动和 D 一样好，所以加减分设计本身没有显出优势。预设结论是只在得分点层面用分歧。": "This is the pre-registered item-level test on RiceChem's per-item TA labels; plan and script were frozen before the run. P1 asks whether N misjudges high-disagreement items more often: ρ is 0.79, a pass, and the partial correlation controlling for the TA rate is still 0.58. P2 asks whether, within an item, disagreement picks out the misjudged answer: D beats N's own repeat spread, but its AUROC of 0.598 misses the pre-set 0.60 by 0.002, so it fails; a near miss is not re-labelled. Caveat: the L+ and L− repeat spreads do as well as D, so the add/deduct design itself shows no edge. The pre-set conclusion is to use disagreement only per item."
+  "这是条目层面的预注册检验，用 RiceChem 的逐项助教标签，方案和脚本在开跑前冻结。P1 问：分歧高的得分点，N 是不是更容易判错？ρ 是 0.79，通过；控制判对率后偏相关仍是 0.58。P2 问：在同一个得分点里，分歧能不能挑出判错的那一份答卷？D 比 N 自己的重复波动好，但 AUROC 0.598，差 0.002 没到预设的 0.60，判未通过，不因为差得少而改判。要提醒：L+、L− 各自的重复波动和 D 一样好，所以加减分设计本身没有显出优势。预设结论是只在得分点层面用分歧。下一页换协议重做，P1 没有复现。": "This is the pre-registered item-level test on RiceChem's per-item TA labels; plan and script were frozen before the run. P1 asks whether N misjudges high-disagreement items more often: ρ is 0.79, a pass, and the partial correlation controlling for the TA rate is still 0.58. P2 asks whether, within an item, disagreement picks out the misjudged answer: D beats N's own repeat spread, but its AUROC of 0.598 misses the pre-set 0.60 by 0.002, so it fails; a near miss is not re-labelled. Caveat: the L+ and L− repeat spreads do as well as D, so the add/deduct design itself shows no edge. The pre-set conclusion is to use disagreement only per item. The next slide reruns it with a new protocol, and P1 does not replicate.",
+  "E3b 换协议重做": "E3b protocol rerun",
+  "P1 未复现 · P2 仍未通过": "P1 not replicated · P2 still fails",
+  "换一种逐条协议，得分点层面的相关消失了。": "With another itemized protocol, the item-level correlation is gone.",
+  "E3 的 Q3 有大量格式失败：模型把得分点按顺序对到答卷的句子。E3b 把答卷按句编号，让每个得分点扫描全文、列出依据的全部句子，输出格式保证每项判一次。数据、标签和分析脚本与 E3 相同。协议是看了 E3 结果后才改的，方案在开跑前冻结。": "E3's Q3 had many format failures: the model mapped rubric items onto answer sentences in order. E3b numbers the answer's sentences, has every item scan the whole answer and list all sentences it relied on, and the output format forces one verdict per item. Data, labels and analysis script are the same as E3. The protocol was changed after seeing E3's results; the plan was frozen before the run.",
+  "E3": "E3",
+  "E3b": "E3b",
+  "P1 · ρ(分歧率, N 判错率)": "P1 · ρ(disagreement, N error rate)",
+  "对照 R_N 的 ρ": "ρ of baseline R_N",
+  "P2 · D 减 R_N": "P2 · D minus R_N",
+  "+0.794 · p 0.0001 · 通过": "+0.794 · p 0.0001 · pass",
+  "+0.051 · p 0.39 · 未通过": "+0.051 · p 0.39 · fail",
+  "+0.081 [+0.021, +0.144] · 未通过": "+0.081 [+0.021, +0.144] · fail",
+  "+0.017 [−0.003, +0.042] · 未通过": "+0.017 [−0.003, +0.042] · fail",
+  "第一遍失败 · 重跑后缺失": "First-attempt failures · missing after retries",
+  "E3b secondary · 预先写定": "E3b secondary · pre-specified",
+  "只用第一遍成功的调用": "First-attempt successes only",
+  "结果相同": "Same result",
+  "控制助教判对率的偏相关": "Partial ρ, controlling TA rate",
+  "一句被多个得分点共用": "One sentence serves several items",
+  "71–99.6% 的调用": "71–99.6% of calls",
+  "E3 的 P1 可能部分来自按位置对应。": "E3's P1 may come partly from positional mapping.",
+  "事后推测，未检验：E3 里 R_N 与判错率的相关也有 +0.78，和 D 几乎一样；协议修好后两者都降到 0.1 以下。": "Post-hoc guess, untested: in E3, R_N correlated +0.78 with the error rate, almost as high as D; with the protocol fixed, both fall below 0.1.",
+  "预设措辞：修掉实施问题后，P1 也不通过；新协议下得分点层面的证据不足（检验力有限，不等于证明无关）。": "Pre-set wording: with the implementation problems fixed, P1 also fails; under the new protocol the item-level evidence is insufficient (limited power, not proof of no relation).",
+  "E3 的预注册结论照旧报告，两者并列。": "E3's pre-registered conclusion is still reported; the two stand side by side.",
+  "限制：协议是看了 E3 结果后改的；只有 gemma3:12b 和一套助教标签；只有 27 个得分点，检验力有限；单题结果只作描述。": "Limits: the protocol was changed after seeing E3; gemma3:12b and one TA label set only; only 27 rubric items, so power is limited; single-question results are descriptive only.",
+  "这页是 E3b，要和上一页一起讲。E3 的 Q3 失败调用显示模型把得分点按顺序对到答卷句子，成功的调用里也有这种情况。E3b 改了协议：答卷按句编号，每个得分点扫描全文、列出依据的全部句子，输出格式保证每项判一次；数据、标签、分析脚本和 E3 逐字节相同。格式问题修好了：第一遍只有 6 次失败，没有缺失；模型确实让一句话对应多个得分点。但 P1 从 0.79 降到 0.05，不通过；P2 仍不通过。按预设措辞，两者并列报告，E3 仍是主结果。要提醒：协议是看了 E3 结果后才改的；“E3 的 P1 部分来自按位置对应”只是事后推测，依据是 E3 里 R_N 和 D 一样高，修好后两者一起消失。": "This is E3b; present it together with the previous slide. E3's failed Q3 calls showed the model mapping rubric items onto answer sentences in order, and successful calls did it too. E3b changes the protocol: answers are split into numbered sentences, every item scans the whole answer and lists all sentences it relied on, and the output format forces one verdict per item; data, labels and analysis script are byte-identical to E3. The format problem is fixed: only 6 first-attempt failures and none missing, and the model does let one sentence serve several items. But P1 drops from 0.79 to 0.05 and fails; P2 still fails. Per the pre-set wording, both are reported side by side and E3 stays the primary result. Caveats: the protocol was changed after seeing E3's results; “E3's P1 came partly from positional mapping” is a post-hoc guess, based on R_N being as high as D in E3 and both vanishing once the protocol was fixed."
 };
   var language='zh',rubricClear=false,counterCorrect=false;
   var textBindings=[],attributeBindings=[];
